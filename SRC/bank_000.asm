@@ -3019,7 +3019,15 @@ poseFunc_spiderRoll: ;{ 00:1083 - $0B: Spider Ball (rolling)
         ld [spiderRotationState], a
         ret
     .endIf_B:
+    
+	; 1.5 px/f movement speed
+    	ldh a, [frameCounter]
+	and $01
+	add $01
+	jr z, .spiderLoop
+	ld [spiderSpeedCounter], a
 
+.spiderLoop:
     ; Check collision points surrounding ball
     call collision_checkSpiderSet
     ; Start falling if not touching anything
@@ -3066,7 +3074,7 @@ poseFunc_spiderRoll: ;{ 00:1083 - $0B: Spider Ball (rolling)
     ; Exit if the spider ball moved at all
     ld a, [spiderDisplacement]
     and a
-        ret nz
+        jr nz, .end	; ret nz
 
     ; If the spider ball was unable to move in the first direction it tried (because
     ;  the wall was solid), then try the secondary direction.
@@ -3108,6 +3116,14 @@ poseFunc_spiderRoll: ;{ 00:1083 - $0B: Spider Ball (rolling)
     bit 3, a
         call nz, .down
     ; If we had any luck, the spider ball should have moved
+.end:
+    ld a, [spiderSpeedCounter]
+    and a
+    ret z
+    dec a
+    ld [spiderSpeedCounter], a
+    and a
+    jp nz, .spiderLoop
 ret
 
 .right: ; 00:1132

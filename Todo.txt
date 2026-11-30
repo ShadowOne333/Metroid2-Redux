@@ -2,7 +2,6 @@ TODO CHANGES:
 
 	* Implement a proper Map system based on the Map Patch by LOO-E
 	* Implement item toggle for Beams/Items once obtained (LOO-E's Status Screen hack)
-	* Make it so Space Jump can be triggered again even if Samus returns to her upright stance, or if the next input for the next jump failed (to avoid having to fall all the way down before being able to re-enable Space Jump)
 	* Change Bomb timings (Possibly implement some pseudo IBJ)
 	* Make all frozen enemies blue (some get turned to purple when hit with the Ice Beam, this is particularly noticeable when there's enemies with two different palettes and they get frozen)
 	* Add Health and Missiles refills to the Omega Nest and Area 7 (Area with the first encounter of an Omega Metroid)

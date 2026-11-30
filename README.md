@@ -53,9 +53,11 @@ https://forum.metroidconstruction.com/index.php/topic,5789.msg73737.html#msg7373
 * (DONE) Change Plasma Beam colour to green. This would probably require splitting both Spazer and Plasma into two graphics and colouring the Plasma one green (Changes made in bank_000.asm line 9790, bank_006.asm lines 15 and 49, build.py line 12 and Makefile line 16)
 * (DONE) Respin: Make it so Space Jump can be triggered again even if Samus returns to her upright stance, or if the next input for the next jump failed (to avoid having to fall all the way down before being able to re-enable Space Jump). Respin hack by Liam Major and PJBoy ported over to Redux in proper disassembly format by ShadowOne333 (Changes made in bank_000.asm line 1059 and line 10660)
 * (DONE) Morph/Spider Ball spinning animation now only happens only when moving. When the player's not moving, the Morph/Spider Ball stays still. (bank000.asm, line 2430)
+* (DONE) Spider Ball movement on walls is now faster (Thanks to LOO-E)
 * Change Bomb timings (Possibly implement some pseudo IBJ)
 * Make all frozen enemies blue (some get turned to purple when hit with the Ice Beam, this is particularly noticeable when there's enemies with two different palettes and they get frozen)
 * Add Health and Missiles refills to the Omega Nest and Area 7 (Area with the first encounter of an Omega Metroid)
+* Make the 6th E-Tank visible, both in-game, and in File select
 
 ## Colour Changes:
 
@@ -183,7 +185,7 @@ Subject to change.
 
 * **MarioFan2468** - For the original disassembly of the EJRTQ romhack, which this project is based on, and help on the GBC-Only splash screen
 * **Moehr** - For the Map Patch for Metroid II.
-* **LOO-E** - For help on the GBC-Only splash screen
+* **LOO-E** - For help on the GBC-Only splash screen, Faster Spider Ball hack
 * **Quantam / Justin Olbrantz** - For the original [Metroid II - EJRTQ 1.3](https://www.romhacking.net/hacks/4388/) colorization of the hack.
 * **Azurelore** - For the original [Metroid II - EJRT 1.2 colorization hack](https://www.aderack.com/m2/), which Quantam complete rewrote and continued with EJRTQ 1.3
 * **Ryallasha N'vetay** - For the original [Metroid II: SGB Enhanced](https://www.romhacking.net/hacks/8548/) hack, which implements a custom SGB border for Metroid II. Its code was repurposed and reworked for Metroid 2 Redux to make it boot properly into CGB+Initial SGB border mode (SGB+CGB).

@@ -1186,7 +1186,8 @@ ds 1 ; $D068 - Unused
 
 enemySolidityIndex_canon: ds 1 ; $D069 - Canonicaly copy of the enemy solid block threshold (not used by enemy code, however)
 
-ds 1 ; $D06A - Unused
+;ds 1 ; $D06A - Unused
+spiderSpeedCounter: ds 1 ; $D06A
 
 unused_D06B: ds 1 ; $D06B - Unused. Cleared by loading save
 
