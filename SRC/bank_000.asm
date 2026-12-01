@@ -210,6 +210,14 @@ VBlankHandler:
     ld a, [vramTransferFlag]
     and a
         jp nz, VBlank_vramDataTransfer
+
+	; Fixes a single frame graphical bug with the Queen
+	; (Vblank can't do this and draw Queen at the same time
+	; so draw Queen during a fadeout, no camera movement anyway)
+	ld a, [queenHijackFlag]
+	cp $ff
+	jp z, .queenBranch
+
     ; Handle map updates during door transitions
     ld a, [doorIndexLow]
     and a
@@ -6453,6 +6461,10 @@ executeDoorScript: ;{ 00:239C
         ldh a, [rIE]
         set 1, a
         ldh [rIE], a
+
+	ld a, $ff
+	ld [queenHijackFlag], a
+
     jp .nextToken ;}
 
     .doorToken_compare:
@@ -6498,6 +6510,15 @@ executeDoorScript: ;{ 00:239C
         ld [countdownTimerLow], a  
 
         .fadeLoop:
+            ; Queen vblank handler if necessary
+            push af
+            ld a, BANK(VBlank_drawQueen)
+            ld [rMBC_BANK_REG], a
+            ld a, [queen_roomFlag]
+            cp $11
+            call z, VBlank_drawQueen
+            pop af
+
             ld e, a
             ld a, $2f
             sub e
@@ -6515,7 +6536,8 @@ executeDoorScript: ;{ 00:239C
         ; Clear timer
         xor a
         ld [countdownTimerLow], a
-    jp .nextToken
+	ld [queenHijackFlag], a
+    jp .nextToken ;}
 
     .doorToken_song:
     cp $c0 ; SONG {

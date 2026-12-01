@@ -1182,12 +1182,12 @@ countdownTimerHigh: ds 1 ; $D067 -  various events
 ;    Used in many other places in bank 5
 ;}
 
-ds 1 ; $D068 - Unused
+queenHijackFlag: ds 1 ; $D068 - Unused
 
 enemySolidityIndex_canon: ds 1 ; $D069 - Canonicaly copy of the enemy solid block threshold (not used by enemy code, however)
 
 ;ds 1 ; $D06A - Unused
-spiderSpeedCounter: ds 1 ; $D06A
+spiderSpeedCounter: ds 1 ; $D06A - Unused
 
 unused_D06B: ds 1 ; $D06B - Unused. Cleared by loading save
 

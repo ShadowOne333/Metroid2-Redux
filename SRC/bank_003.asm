@@ -1626,6 +1626,11 @@ queen_drawHead: ;{
 
 ; 03:706A - Rendering the Queen's feet
 queen_drawFeet: ;{
+    ; Don't animate if in a door
+    ld a, [doorIndexLow]
+    and a
+    ret nz
+
     ; Try drawing the head if the next frame is zero
     ld a, [queen_footFrame]
     and a
@@ -1872,7 +1877,7 @@ queen_adjustBodyForCamera: ;{ 03:7190
     .endIf:
     ld c, a
     
-    ld a, $67 ; Pixels between the top of the BG map to the top of the queen (minus 1)
+    ld a, $68 ; Pixels between the top of the BG map to the top of the queen (minus 1)
     sub c
     jr c, .else
         ; If the top of the camera is above the top of the queen's body
