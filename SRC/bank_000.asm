@@ -4232,6 +4232,11 @@ poseFunc_morphBall: ;{ 00:1701 - $05: Morph ball
             ret
     .endIf_C:
 
+    ; Don't bounce if in water (fixes vanilla bug)
+    ld a, [waterContactFlag]
+    and a
+    jr nz, .else_A
+
     ; Bounce if last vertical speed was >= 2
     ld a, [samus_speedDown]
     cp $02
