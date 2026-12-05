@@ -1367,6 +1367,7 @@ ds 3
 queen_transferHeadColorIDFlag: ds 1 ; $D453 - $00 == no transfer, $12 == head transfer 
 credits_scrollYSubpixels: ds 1 ; $D454
 
+HUDbuffer: ds 20 ; $D455-$D469 - String of 20 tile IDs for the HUD as a Vblank optimisation, initialised in gameMode_loadB
 
 section "WRAM GfxInfoBuffer", wramx[$d500]
 samus_gfxInfoBuffer: ds $D0
