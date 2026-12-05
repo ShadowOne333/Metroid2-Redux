@@ -39,3 +39,4 @@ dxeditor
 # save files
 *.sav
 *.ss*
+*.dll

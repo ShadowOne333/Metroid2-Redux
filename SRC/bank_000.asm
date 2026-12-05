@@ -1046,6 +1046,9 @@ gameMode_LoadB: ;{ 00:0464
     ; Enable LCD
     ld a, $e3
     ldh [rLCDC], a
+
+	callFar loadHUDBuffer
+
     xor a
     ld [unused_D011], a
     ; Increment game mode to main
@@ -4534,18 +4537,18 @@ poseFunc_spinJump: ;{ 00:18E8 - $02: Spin jumping
     .endIf_D:
 
     ; Check if Samus is doing a neutral spinning jump (yes, it's possible)
-    ld a, [samusAirDirection]
-    and a
-    jr nz, .endIf_G
-        ; Check if up is being held
-        ldh a, [hInputPressed]
-        bit PADB_UP, a
-        jr z, .endIf_G
-            ; Exit every 3 out of 4 frames (fall slowly)
-            ldh a, [frameCounter]
-            and $03
-                ret nz
-    .endIf_G:
+;    ld a, [samusAirDirection]
+;    and a
+;    jr nz, .endIf_G
+;        ; Check if up is being held
+;        ldh a, [hInputPressed]
+;        bit PADB_UP, a
+;        jr z, .endIf_G
+;            ; Exit every 3 out of 4 frames (fall slowly)
+;            ldh a, [frameCounter]
+;            and $03
+;                ret nz
+;    .endIf_G:
 
     ; Check if we're at the end of the table
     ld hl, jumpArcTable
@@ -10003,7 +10006,7 @@ jp handleItemPickup_end ;}
 pickup_energyTank: ;{
     ; Check if energy tanks are at max
     ld a, [samusEnergyTanks]
-    cp $05 ; Max Energy tanks
+    cp $06 ; Max Energy tanks
     jr z, .endIf
         ; Give another energy tank
         inc a

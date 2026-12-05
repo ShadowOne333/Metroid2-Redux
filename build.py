@@ -40,6 +40,8 @@ for gfx in all_gfx:
         run_or_exit("python scripts/fix_titleScreenTilemap.py SRC/gfx/titleCredits/titleScreen.tilemap", "Script Error.")
     elif gfx == "SRC/gfx/enemies/queenSPR":
         run_or_exit("rgbgfx -o " + gfx + ".2bpp " + gfx + ".png -c gbc:SRC/gfx/enemies/queen_all.pal -n 16 -A", "Converter Error.")
+    elif gfx == "SRC/dmg/m2dmg":
+        run_or_exit("rgbgfx -o " + gfx + ".2bpp " + gfx + ".png -u -P -T -A", "Converter Error.")
     else:
         run_or_exit("rgbgfx -o " + gfx + ".2bpp " + gfx + ".png -c gbc:SRC/gfx/color_all.pal -n 16 -A", "Converter Error.")
 print('Success\n')

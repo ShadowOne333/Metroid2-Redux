@@ -21,157 +21,139 @@ VBlank_updateStatusBar: ;{ 01:493E
     and a
         ret nz
 
-; Draw energy tanks {
-    ; Prep energy tank graphics
-    ld hl, hHUD_tank1
-    ; Fill buffer with blank spaces
-    ld a, $af ; Blank space
-    ld [hl+], a
-    ld [hl+], a
-    ld [hl+], a
-    ld [hl+], a
-    ld [hl], a
-    
-    ; Check max energy
-    ld a, [samusEnergyTanks]
-    and a
-    jr z, .else_A
-        ; Pre-fill buffer with empty tanks
-        ld b, a
-        ld hl, hHUD_tank1
-        ld a, $9c ; Empty tank
-    
-        .loop_A: ; Loop for max tanks
-            ld [hl+], a
-            dec b
-        jr nz, .loop_A
-    
-        ld a, [samusDispHealthHigh]
-        and a
-        jr z, .endIf_A
-            ; Fill buffer with full tanks
-            ld b, a
-            ld hl, hHUD_tank1
-            ld a, $9d ; Filled tank
-        
-            .loop_B: ; Loop for full tanks
-                ld [hl+], a
-                dec b
-            jr nz, .loop_B
-    
-            jr .endIf_A
-    .else_A:
-        ; Draw E
-        ld a, $aa ; E
-        ldh [hHUD_tank1], a
-    .endIf_A:
+ld hl, HUDbuffer
 
-    ; Adjust draw destination depending on if in the Queen fight or not
-    ; (the HUD in the Queen's room is on the normal BG layer, since her head uses the window layer)
-    ld hl, vramDest_queenStatusBar
     ld a, [queen_roomFlag]
     cp $11
-    jr z, .endIf_B
-        ld a, $07
-        ldh [rWX], a
-        ld hl, vramDest_statusBar
-    .endIf_B:
+    jr nz, .else
 
-    ; Draw enery tanks
-    ldh a, [hHUD_tank5]
-    ld [hl+], a
-    ldh a, [hHUD_tank4]
-    ld [hl+], a
-    ldh a, [hHUD_tank3]
-    ld [hl+], a
-    ldh a, [hHUD_tank2]
-    ld [hl+], a
-    ldh a, [hHUD_tank1]
-    ld [hl+], a
-    ld a, $9e ; Dash
-    ld [hl+], a
-;}
+    ; Adjust draw destination depending on if in the Kraid/Croc fight or not
+    ld de, vramDest_queenStatusBar
+jr .loop
 
-    ; Draw Samus' health (tens digit)
-    ld a, [samusDispHealthLow]
-    and $f0
-    swap a
-    add $a0
-    ld [hl+], a
-    ; Ones digit
-    ld a, [samusDispHealthLow]
-    and $0f
-    add $a0
-    ld [hl+], a
-    
-    ; Skip over missile icon (drawn previously)
-    inc hl
-    inc hl
-    inc hl
-    
-    ; Draw Samus' missiles (hundreds digit)
-    ld a, [samusDispMissilesHigh]
-    and $0f
-    add $a0
-    ld [hl+], a
-    ; Tens digit
-    ld a, [samusDispMissilesLow]
-    and $f0
-    swap a
-    add $a0
-    ld [hl+], a
-    ; Ones digit
-    ld a, [samusDispMissilesLow]
-    and $0f
-    add $a0
-    ld [hl+], a
-    
-    ; Skip over metroid icon
-    inc hl
-    ld a, [gameMode]
-    cp $08
-    jr z, .else_C
+.else:
+        ld de, vramDest_statusBar
+
+.loop:
+; Energy icon (if no etanks)
+ld a, [hl+]
+ld [de], a
+inc de
+
+; Health
+ld a, [hl+]
+swap a
+and $0f
+add $a0
+ld [de], a
+inc de
+
+ld a, [hl+]
+and $0f
+add $a0
+ld [de], a
+inc de
+
+; Etanks
+ld a, [hl+]
+ld [de], a
+inc de
+
+ld a, [hl+]
+ld [de], a
+inc de
+
+ld a, [hl+]
+ld [de], a
+inc de
+
+ld a, [hl+]
+ld [de], a
+inc de
+
+ld a, [hl+]
+ld [de], a
+inc de
+
+ld a, [hl+]
+ld [de], a
+inc de
+
+; Gap and then Missile icon
+ld a, [hl+]
+ld [de], a
+inc de
+
+ld a, [hl+]
+ld [de], a
+inc de
+
+; Missiles
+ld a, [hl+]
+and $0f
+add $a0
+ld [de], a
+inc de
+
+ld a, [hl+]
+swap a
+and $0f
+add $a0
+ld [de], a
+inc de
+
+ld a, [hl+]
+and $0f
+add $a0
+ld [de], a
+inc de
+
+; Gap then Metroid icon
+ld a, [hl+]
+ld [de], a
+inc de
+
+    ; Animate metroid icon
         ldh a, [frameCounter]
         and $10
         swap a
         add $9a
-        ld [hl+], a
-        ld [hl+], a
-        jr .endIf_C
-    .else_C:
-        ld a, $af
-        ld [hl+], a
-        ld a, $8f
-        ld [hl+], a
-    .endIf_C:
-    inc hl
+        ld [de], a
+	inc de
+	inc hl
 
-; Draw Metroid counter in corner {
-    ; Check if paused
-    ldh a, [gameMode]
-    cp $08
-    jr z, .else_D
+        ldh a, [frameCounter]
+        and $10
+        swap a
+        add $9a
+        ld [de], a
+	inc de
+	inc hl
+
+
         ld a, [metroidCountShuffleTimer]
         and a
-        jr nz, .else_E
-            ; Draw normal metroid counter (tens digit)
-            ld a, [metroidCountDisplayed]
-            and $f0
-            swap a
-            add $a0
-            ld [hl+], a
-            ; Ones digit
-            ld a, [metroidCountDisplayed]
-            and $0f
-            add $a0
-            ld [hl], a
-            ret
-        .else_E:
-            ; Draw scrambled metroid counter
+        jr nz, .scrambleMetroidCounter
+
+; Metroid counter
+ld a, [hl+]
+ld [de], a
+inc de
+
+ld a, [hl+]
+ld [de], a
+inc de
+
+; Gap
+ld a, [hl]
+ld [de], a
+inc de
+ret
+
+.scrambleMetroidCounter:
             dec a
             ld [metroidCountShuffleTimer], a
-            cp $80 ; Wait until counter is less than $80 before scrambling
-                ret nc
+
             ; Tens digit
             ldh a, [rDIV]
             add $10
@@ -179,40 +161,249 @@ VBlank_updateStatusBar: ;{ 01:493E
             and $f0
             swap a
             add $a0
-            ld [hl+], a
+            ld [de], a
+	    inc de
+	    inc hl
             ; Ones digit
             ldh a, [rDIV]
             inc a
             daa
             and $0f
             add $a0
-            ld [hl], a
+            ld [de], a
+	    inc de
+	    inc hl
+
+; Gap
+ld a, [hl]
+ld [de], a
+inc de
+
+; Once the timer runs out, restore the normal counter values
+        ld a, [metroidCountShuffleTimer]
+        and a
+        ret nz
+
+ld a, [metroidCountDisplayed]
+swap a
+and $0f
+add $a0
+ld [HUDbuffer+17], a
+
+ld a, [metroidCountDisplayed]
+and $0f
+add $a0
+ld [HUDbuffer+18], a
             ret
-    .else_D:
-        ld a, [metroidLCounterDisp]
-        cp $ff
-        jr z, .else_F
-            ; Draw normal L counter (tens digit)
-            and $f0
-            swap a
-            add $a0
-            ld [hl+], a
-            ; Ones digit
-            ld a, [metroidLCounterDisp]
-            and $0f
-            add $a0
-            ld [hl], a
-            ret
-        .else_F:
-            ; Draw blank L counter "--"
-            ld a, $9e ; Dash
-            ld [hl+], a
-            ld [hl], a
-            ret
-;}
+; ---------------
+
+;VBlank_updateStatusBar: ;{ 01:493E
+;    ; Exit if the queen's head is being animated (vblank time optimization?)
+;    ld a, [queen_headFrameNext]
+;    and a
+;        ret nz
+;    ; Don't update while an item is being collected
+;    ld a, [itemCollected]
+;    and a
+;        ret nz
+;    ld a, [itemCollectionFlag]
+;    and a
+;        ret nz
+;
+; Draw energy tanks {
+    ; Prep energy tank graphics
+;    ld hl, hHUD_tank1
+;    ; Fill buffer with blank spaces
+;    ld a, $af ; Blank space
+;    ld [hl+], a
+;    ld [hl+], a
+;    ld [hl+], a
+;    ld [hl+], a
+;    ld [hl], a
+    
+    ; Check max energy
+;    ld a, [samusEnergyTanks]
+;    and a
+;    jr z, .else_A
+;        ; Pre-fill buffer with empty tanks
+;        ld b, a
+;        ld hl, hHUD_tank1
+;        ld a, $9c ; Empty tank
+;    
+;        .loop_A: ; Loop for max tanks
+;            ld [hl+], a
+;            dec b
+;        jr nz, .loop_A
+;    
+;        ld a, [samusDispHealthHigh]
+;        and a
+;        jr z, .endIf_A
+;            ; Fill buffer with full tanks
+;            ld b, a
+;            ld hl, hHUD_tank1
+;            ld a, $9d ; Filled tank
+;        
+;            .loop_B: ; Loop for full tanks
+;                ld [hl+], a
+;                dec b
+;            jr nz, .loop_B
+;    
+;            jr .endIf_A
+;    .else_A:
+;        ; Draw E
+;        ld a, $aa ; E
+;        ldh [hHUD_tank1], a
+;    .endIf_A:
+;
+;    ; Adjust draw destination depending on if in the Queen fight or not
+;    ; (the HUD in the Queen's room is on the normal BG layer, since her head uses the window layer)
+;    ld hl, vramDest_queenStatusBar
+;    ld a, [queen_roomFlag]
+;    cp $11
+;    jr z, .endIf_B
+;        ld a, $07
+;        ldh [rWX], a
+;        ld hl, vramDest_statusBar
+;    .endIf_B:
+
+    ; Draw enery tanks
+;    ldh a, [hHUD_tank5]
+;    ld [hl+], a
+;    ldh a, [hHUD_tank4]
+;    ld [hl+], a
+;    ldh a, [hHUD_tank3]
+;    ld [hl+], a
+;    ldh a, [hHUD_tank2]
+;    ld [hl+], a
+;    ldh a, [hHUD_tank1]
+;    ld [hl+], a
+;    ld a, $9e ; Dash
+;    ld [hl+], a
+;;}
+
+    ; Draw Samus' health (tens digit)
+;    ld a, [samusDispHealthLow]
+;    and $f0
+;    swap a
+;    add $a0
+;    ld [hl+], a
+;    ; Ones digit
+;    ld a, [samusDispHealthLow]
+;    and $0f
+;    add $a0
+;    ld [hl+], a
+;    
+;    ; Skip over missile icon (drawn previously)
+;    inc hl
+;    inc hl
+;    inc hl
+;    
+;    ; Draw Samus' missiles (hundreds digit)
+;    ld a, [samusDispMissilesHigh]
+;    and $0f
+;    add $a0
+;    ld [hl+], a
+;    ; Tens digit
+;    ld a, [samusDispMissilesLow]
+;    and $f0
+;    swap a
+;    add $a0
+;    ld [hl+], a
+;    ; Ones digit
+;    ld a, [samusDispMissilesLow]
+;    and $0f
+;    add $a0
+;    ld [hl+], a
+;    
+;    ; Skip over metroid icon
+;    inc hl
+;    ld a, [gameMode]
+;    cp $08
+;    jr z, .else_C
+;        ldh a, [frameCounter]
+;        and $10
+;        swap a
+;        add $9a
+;        ld [hl+], a
+;        ld [hl+], a
+;        jr .endIf_C
+;    .else_C:
+;        ld a, $af
+;        ld [hl+], a
+;        ld a, $8f
+;        ld [hl+], a
+;    .endIf_C:
+;    inc hl
+
+; Draw Metroid counter in corner {
+    ; Check if paused
+;    ldh a, [gameMode]
+;    cp $08
+;    jr z, .else_D
+;        ld a, [metroidCountShuffleTimer]
+;        and a
+;        jr nz, .else_E
+;            ; Draw normal metroid counter (tens digit)
+;            ld a, [metroidCountDisplayed]
+;            and $f0
+;            swap a
+;            add $a0
+;            ld [hl+], a
+;            ; Ones digit
+;            ld a, [metroidCountDisplayed]
+;            and $0f
+;            add $a0
+;            ld [hl], a
+;            ret
+;        .else_E:
+;            ; Draw scrambled metroid counter
+;            dec a
+;            ld [metroidCountShuffleTimer], a
+;            cp $80 ; Wait until counter is less than $80 before scrambling
+;                ret nc
+;            ; Tens digit
+;            ldh a, [rDIV]
+;            add $10
+;            daa
+;            and $f0
+;            swap a
+;            add $a0
+;            ld [hl+], a
+;            ; Ones digit
+;            ldh a, [rDIV]
+;            inc a
+;            daa
+;            and $0f
+;            add $a0
+;            ld [hl], a
+;            ret
+;    .else_D:
+;        ld a, [metroidLCounterDisp]
+;        cp $ff
+;        jr z, .else_F
+;            ; Draw normal L counter (tens digit)
+;            and $f0
+;            swap a
+;            add $a0
+;            ld [hl+], a
+;            ; Ones digit
+;            ld a, [metroidLCounterDisp]
+;            and $0f
+;            add $a0
+;            ld [hl], a
+;            ret
+;        .else_F:
+;            ; Draw blank L counter "--"
+;            ld a, $9e ; Dash
+;            ld [hl+], a
+;            ld [hl], a
+;            ret
+;;}
 ;} end proc
 
 adjustHudValues:: ;{ 01:4A2B - Adjusts displayed health and missiles
+; Draw etanks
+call .energyTanks
     ; Clamp ones digit of health to decimal range
     ld a, [samusCurHealthLow]
     and $0f
@@ -261,6 +452,8 @@ adjustHudValues:: ;{ 01:4A2B - Adjusts displayed health and missiles
     add $01
     daa
     ld [samusDispHealthLow], a
+ld [HUDbuffer+1], a
+ld [HUDbuffer+2], a
     ; Carry
     ld a, [samusDispHealthHigh]
     adc $00
@@ -285,6 +478,8 @@ adjustHudValues:: ;{ 01:4A2B - Adjusts displayed health and missiles
     sub $01
     daa
     ld [samusDispHealthLow], a
+ld [HUDbuffer+1], a
+ld [HUDbuffer+2], a
     ; Carry
     ld a, [samusDispHealthHigh]
     sbc $00
@@ -330,11 +525,14 @@ adjustHudValues:: ;{ 01:4A2B - Adjusts displayed health and missiles
     add $01
     daa
     ld [samusDispMissilesLow], a
+ld [HUDbuffer+12], a
+ld [HUDbuffer+13], a
     ; Carry
     ld a, [samusDispMissilesHigh]
     adc $00
     daa
     ld [samusDispMissilesHigh], a
+ld [HUDbuffer+11], a
 
     ; Play sound every 4 frames
     ldh a, [frameCounter]
@@ -350,14 +548,63 @@ ret
     sub $01
     daa
     ld [samusDispMissilesLow], a
+ld [HUDbuffer+12], a
+ld [HUDbuffer+13], a
     ; Carry
     ld a, [samusDispMissilesHigh]
     sbc $00
     daa
     ld [samusDispMissilesHigh], a
+ld [HUDbuffer+11], a
 ret
 ;}
 ;} end proc
+
+.energyTanks:
+; Displayed health = amount of filled tanks
+ld a, [samusDispHealthHigh]
+ld b, a
+
+; Max tanks - displayed health = amount of empty tank (Return if no tanks)
+ld a, [samusEnergyTanks]
+and a
+ret z
+sub b
+ld c, a
+
+; b contains amount of empty tanks, c contains amount of filled tanks
+
+        ld hl, HUDbuffer + $0003
+ld a, b
+and a
+jr z, .doEmpties
+
+        ld a, $9d ; Filled tank
+    
+        .loop_A:
+            ld [hl+], a
+            dec b
+        jr nz, .loop_A
+
+.doEmpties:
+ld a, [samusEnergyTanks]
+ld e, a
+
+; Check if no empty tanks
+ld a, [samusDispHealthHigh]
+cp e
+ret z
+cp $06 ; Change to $06 if you have 6 etanks
+ret z
+
+        ld a, $9c ; Empty tank
+    
+        .loop_B:
+            ld [hl+], a
+            dec c
+        jr nz, .loop_B
+ret
+; -----------------------------
 
 ; Debug Menu drawing routine (note this procedure has two entrances
 debug_drawNumber: ;{ 01:4AFC 
@@ -4359,5 +4606,91 @@ saveFileToSRAM: ;{ 01:7ADF
     ld a, $04
     ldh [gameMode], a
 ret ;}
+
+; -----------------------------
+
+; Called by gameMode_loadB, initialises the 20 tile IDs for the HUD to be drawn during Vblank
+loadHUDBuffer:
+ld a, [samusDispHealthLow]
+add $01
+ld [samusDispHealthLow], a
+
+ld a, [samusDispHealthHigh]
+adc $00
+ld [samusDispHealthHigh], a
+
+ld a, [samusDispMissilesLow]
+add $01
+ld [samusDispMissilesLow], a
+
+ld a, [samusDispMissilesHigh]
+adc $00
+ld [samusDispMissilesHigh], a
+
+ld a, $AA
+ld [HUDbuffer], a
+
+ld a, [samusDispHealthLow]
+swap a
+and $0f
+add $a0
+ld [HUDbuffer+1], a
+
+
+ld a, [samusDispHealthLow]
+and $0f
+add $a0
+ld [HUDbuffer+2], a
+
+ld a, $AF
+ld [HUDbuffer+3], a
+ld [HUDbuffer+4], a
+ld [HUDbuffer+5], a
+ld [HUDbuffer+6], a
+ld [HUDbuffer+7], a
+ld [HUDbuffer+8], a
+ld [HUDbuffer+9], a
+ld [HUDbuffer+14], a
+ld [HUDbuffer+19], a
+
+ld a, $9f
+ld [HUDbuffer+10], a
+
+ld a, [samusDispMissilesHigh]
+and $0f
+add $a0
+ld [HUDbuffer+11], a
+
+ld a, [samusDispMissilesLow]
+swap a
+and $0f
+add $a0
+ld [HUDbuffer+12], a
+
+ld a, [samusDispMissilesLow]
+and $0f
+add $a0
+ld [HUDbuffer+13], a
+
+
+ld a, $9a
+ld [HUDbuffer+15], a
+ld a, $9a
+ld [HUDbuffer+16], a
+
+
+
+
+ld a, [metroidCountDisplayed]
+swap a
+and $0f
+add $a0
+ld [HUDbuffer+17], a
+
+ld a, [metroidCountDisplayed]
+and $0f
+add $a0
+ld [HUDbuffer+18], a
+ret
 
 bank1_freespace: 
