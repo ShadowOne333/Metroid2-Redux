@@ -48,6 +48,7 @@ https://forum.metroidconstruction.com/index.php/topic,5789.msg73737.html#msg7373
 	- Vertical Enemy Loading fix
 * Implement a proper [Map system based on the Map Patch by Moehr](https://forum.metroidconstruction.com/index.php/topic,5569.0.html)
 * Implement item toggle menu for Beams/Items once obtained (LOO-E's Status Screen hack) to avoid overriding Beams when obtaining them.
+* Make the 6th E-Tank visible, both in-game, and in File select
 * (DONE) Change Missile Doors requirement from 5 to 1 (Located in Bank 02, Line 7631)
 * (DONE)  Change small energy amount from 5 to 10 (Located in Bank 02, Line 469)
 * (DONE) Change Plasma Beam colour to green. This would probably require splitting both Spazer and Plasma into two graphics and colouring the Plasma one green (Changes made in bank_000.asm line 9790, bank_006.asm lines 15 and 49, build.py line 12 and Makefile line 16)
@@ -56,8 +57,9 @@ https://forum.metroidconstruction.com/index.php/topic,5789.msg73737.html#msg7373
 * (DONE) Spider Ball movement on walls is now faster (Thanks to LOO-E)
 * Change Bomb timings (Possibly implement some pseudo IBJ)
 * Make all frozen enemies blue (some get turned to purple when hit with the Ice Beam, this is particularly noticeable when there's enemies with two different palettes and they get frozen)
-* Add Health and Missiles refills to the Omega Nest and Area 7 (Area with the first encounter of an Omega Metroid)
-* Make the 6th E-Tank visible, both in-game, and in File select
+* (DONE) Add Health and Missiles refills to the Omega Nest and Area 7 (Area with the first encounter of an Omega Metroid). Refills are located in the ceiling above the exit from Omega Nest -> Queen Tunnels
+* (DONE) Move a refill in Area 3 down one tile, and fill in the space where it originally was. This fixes the plant respawn underneath Samus.
+* (DONE) Fix door connection with the tower (Top left connection from the upmost room with a beam item)
 
 ## Colour Changes:
 

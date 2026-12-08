@@ -1049,7 +1049,7 @@ enemyBankC_94: db $FF
 enemyBankC_95: db $FF
 enemyBankC_96: db $FF
 enemyBankC_97: db $1C,$6A,$80,$40, $FF
-enemyBankC_98: db $0F,$9B,$E8,$78, $FF
+enemyBankC_98: db $0F,$9B,$E8,$88, $FF	; Area 3 Energy refill, moved $78 one tile down
 enemyBankC_99: db $22,$6A,$80,$C8, $FF
 enemyBankC_9A: db $32,$2C,$20,$68, $33,$2C,$60,$F0, $FF
 enemyBankC_9B: db $1C,$6A,$80,$40, $FF
@@ -1858,7 +1858,7 @@ enemyBankF_BD: db $12,$65,$80,$C0, $FF
 enemyBankF_BE: db $FF
 enemyBankF_BF: db $FF
 enemyBankF_C0: db $FF
-enemyBankF_C1: db $FF
+enemyBankF_C1: db $01,$9D,$78,$28,$00,$9B,$58,$28, $FF	; $FF, Added energy and missile refills in Omega Nest
 enemyBankF_C2: db $FF
 enemyBankF_C3: db $FF
 enemyBankF_C4: db $FF
