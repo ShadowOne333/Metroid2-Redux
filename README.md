@@ -103,7 +103,8 @@ https://forum.metroidconstruction.com/index.php/topic,5789.msg73737.html#msg7373
 (The following patches are not implemented yet)
 * Save Stations refill both health and missiles
 * Heavy Physics: Change Samus' falling speed to be quicker (?). A Heavy physics patch (similar to Super Metroid Redux) in other words so Samus doesn't feel so floaty.
-* Remove the Alarm that sounds when Samus' Health is low.
+* Remove the Alarm that sounds when Samus' Health is low:
+	This is done  inside `bank_001.asm`, inside the "Handle low health beep" subroutine, `ld [sfxRequest_lowHealthBeep], a` queues the SFX to play, so modifying this to 3 nops does the job. (In the ROM, at 0x05960: EA E5 CF -> 00 00 00
 
 -------------------
 

@@ -3327,7 +3327,7 @@ miscIngameTasks: ;{ 01:57F2
                         and $f0
                         swap a
                         inc a
-                        ld [sfxRequest_lowHealthBeep], a
+                        ld [sfxRequest_lowHealthBeep], a	; nop #3 to disable the beep
                         jr .endIf_H
             .else_I:
                 ; Check if not already clear

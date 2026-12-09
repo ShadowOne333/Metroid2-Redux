@@ -2,13 +2,11 @@
 
 LOO-E'S SUGGESTIONS:
 
-	* Make Autrack's projectiles non-freezable
+	* Make Autrack projectiles non-freezable
 
 	* Make Wallfire projectiles non-freezable
 
 	* Play the Alternate Metroid Nest theme after the increase on the Metroid counter (in vanilla, the 2nd variant only plays the 1st time you trigger the cutscene)
-
-	* [DONE?] Music tweaks (probably already done in Loo-e's map hack)
 
 	* Caverns 3 music theme is bugged (I think I fixed this already for Redux)
 
@@ -25,6 +23,5 @@ LOO-E'S SUGGESTIONS:
 Optional patches:
 	* Save Stations refill both health and missiles
 	* Heavy Physics: Change Samus' falling speed to be quicker (?). A Heavy physics patch (similar to Super Metroid Redux) in other words so Samus doesn't feel so floaty.
-	* Remove the Alarm that sounds when Samus' Health is low.
 
 --------------------------------------
