@@ -1,23 +1,6 @@
-TODO CHANGES:
-
-	* Implement a proper Map system based on the Map Patch by LOO-E
-	* Implement item toggle for Beams/Items once obtained (LOO-E's Status Screen hack)
-	* Change Bomb timings (Possibly implement some pseudo IBJ)
-	* Make all frozen enemies blue (some get turned to purple when hit with the Ice Beam, this is particularly noticeable when there's enemies with two different palettes and they get frozen)
-	* Change the number "4" tile to be more discernible from number "9"
-
 --------------------------------------
 
 LOO-E'S SUGGESTIONS:
-
-	* Item toggle from the Status screen from Loo-e's Map hack
-
-	* [DONE] Fix door clipping (Fix is in routine Bank 2: touchingMissileDoor at the end of the bank, and a call at line 7597)
-
-	* Make the 6th E-Tank visible, both in-game, and in File select
-
-	* Spider Throwing fix to allow for it in both directions
-	Activating Spider in midair while moving left, Samus moves horizontally quicker than intended, but in vanilla, it only works when going left for some reason
 
 	* Make Autrack's projectiles non-freezable
 
@@ -26,9 +9,6 @@ LOO-E'S SUGGESTIONS:
 	* Play the Alternate Metroid Nest theme after the increase on the Metroid counter (in vanilla, the 2nd variant only plays the 1st time you trigger the cutscene)
 
 	* [DONE?] Music tweaks (probably already done in Loo-e's map hack)
-
-	* When killing an enemy, if the enemy is killed while blinking from about to unfreeze, the drop will retain the sprite attributes of the defeat enemy (ie, invisiblity, flipping etc). Easily fixable by xoring the enemy attribute when exploding
-		DONE: bank_002, line 681
 
 	* Caverns 3 music theme is bugged (I think I fixed this already for Redux)
 

@@ -60,6 +60,9 @@ https://forum.metroidconstruction.com/index.php/topic,5789.msg73737.html#msg7373
 * (DONE) Add Health and Missiles refills to the Omega Nest and Area 7 (Area with the first encounter of an Omega Metroid). Refills are located in the ceiling above the exit from Omega Nest -> Queen Tunnels
 * (DONE) Move a refill in Area 3 down one tile, and fill in the space where it originally was. This fixes the plant respawn underneath Samus.
 * (DONE) Fix door connection with the tower (Top left connection from the upmost room with a beam item)
+* (DONE) Change the number "4" tile to be more discernible from number "9"
+* (DONE) Fix door clipping (Fix is in routine Bank 2: touchingMissileDoor at the end of the bank, and a call at line 7597)
+* (DONE) When killing an enemy, if the enemy is killed while blinking from about to unfreeze, the drop will retain the sprite attributes of the defeat enemy (ie, invisiblity, flipping etc). Easily fixable by xoring the enemy attribute when exploding (bank_002, line 681)
 
 ## Colour Changes:
 
@@ -187,7 +190,7 @@ Subject to change.
 
 * **MarioFan2468** - For the original disassembly of the EJRTQ romhack, which this project is based on, and help on the GBC-Only splash screen
 * **Moehr** - For the Map Patch for Metroid II.
-* **LOO-E** - For help on the GBC-Only splash screen, Faster Spider Ball hack
+* **LOO-E** - For help on the GBC-Only splash screen, Faster Spider Ball hack, several vanilla bugfixes, as well as the Map hack, Status screen and File select implementations.
 * **Quantam / Justin Olbrantz** - For the original [Metroid II - EJRTQ 1.3](https://www.romhacking.net/hacks/4388/) colorization of the hack.
 * **Azurelore** - For the original [Metroid II - EJRT 1.2 colorization hack](https://www.aderack.com/m2/), which Quantam complete rewrote and continued with EJRTQ 1.3
 * **Ryallasha N'vetay** - For the original [Metroid II: SGB Enhanced](https://www.romhacking.net/hacks/8548/) hack, which implements a custom SGB border for Metroid II. Its code was repurposed and reworked for Metroid 2 Redux to make it boot properly into CGB+Initial SGB border mode (SGB+CGB).
