@@ -50,21 +50,24 @@ https://forum.metroidconstruction.com/index.php/topic,5789.msg73737.html#msg7373
 * Implement item toggle menu for Beams/Items once obtained (LOO-E's Status Screen hack) to avoid overriding Beams when obtaining them.
 * Make the 6th E-Tank visible, both in-game, and in File select
 * (DONE) Change Missile Doors requirement from 5 to 1 (Located in Bank 02, Line 7631)
-* (DONE)  Change small energy amount from 5 to 10 (Located in Bank 02, Line 469)
+* (DONE) Change small energy amount from 5 to 10 (Located in Bank 02, Line 469)
 * (DONE) Change Plasma Beam colour to green. This would probably require splitting both Spazer and Plasma into two graphics and colouring the Plasma one green (Changes made in bank_000.asm line 9790, bank_006.asm lines 15 and 49, build.py line 12 and Makefile line 16)
 * (DONE) Respin: Make it so Space Jump can be triggered again even if Samus returns to her upright stance, or if the next input for the next jump failed (to avoid having to fall all the way down before being able to re-enable Space Jump). Respin hack by Liam Major and PJBoy ported over to Redux in proper disassembly format by ShadowOne333 (Changes made in bank_000.asm line 1059 and line 10660)
 * (DONE) Morph/Spider Ball spinning animation now only happens only when moving. When the player's not moving, the Morph/Spider Ball stays still. (bank000.asm, line 2430)
 * (DONE) Spider Ball movement on walls is now faster (Thanks to LOO-E)
-* Change Bomb timings (Possibly implement some pseudo IBJ)
-* Make all frozen enemies blue (some get turned to purple when hit with the Ice Beam, this is particularly noticeable when there's enemies with two different palettes and they get frozen)
 * (DONE) Add Health and Missiles refills to the Omega Nest and Area 7 (Area with the first encounter of an Omega Metroid). Refills are located in the ceiling above the exit from Omega Nest -> Queen Tunnels
 * (DONE) Move a refill in Area 3 down one tile, and fill in the space where it originally was. This fixes the plant respawn underneath Samus.
+* (DONE) Caverns 3 (Area 3) music theme is bugged (I think I fixed this already for Redux)
 * (DONE) Fix door connection with the tower (Top left connection from the upmost room with a beam item)
 * (DONE) Change the number "4" tile to be more discernible from number "9"
 * (DONE) Fix door clipping (Fix is in routine Bank 2: touchingMissileDoor at the end of the bank, and a call at line 7597)
 * (DONE) When killing an enemy, if the enemy is killed while blinking from about to unfreeze, the drop will retain the sprite attributes of the defeat enemy (ie, invisiblity, flipping etc). Easily fixable by xoring the enemy attribute when exploding (bank_002, line 681)
 * (DONE) Make Autrack laser non-freezable
 * (DONE) Make Wallfire projectiles non-freezable
+
+## Dropped features:
+
+* Change Bomb timings for IBJ. Not needed since IBJ on M2 is already quite easy to achieve.
 
 ## Colour Changes:
 
@@ -106,7 +109,7 @@ https://forum.metroidconstruction.com/index.php/topic,5789.msg73737.html#msg7373
 * Save Stations refill both health and missiles
 * Heavy Physics: Change Samus' falling speed to be quicker (?). A Heavy physics patch (similar to Super Metroid Redux) in other words so Samus doesn't feel so floaty.
 * Remove the Alarm that sounds when Samus' Health is low:
-	This is done  inside `bank_001.asm`, inside the "Handle low health beep" subroutine, `ld [sfxRequest_lowHealthBeep], a` queues the SFX to play, so modifying this to 3 nops does the job. (In the ROM, at 0x05960: EA E5 CF -> 00 00 00
+	This is done inside `bank_001.asm`, inside the "Handle low health beep" subroutine, `ld [sfxRequest_lowHealthBeep], a` queues the SFX to play, so modifying this to 3 `nop`s does the job. (In the ROM, at 0x05960: EA E5 CF -> 00 00 00
 
 -------------------
 
@@ -114,11 +117,11 @@ https://forum.metroidconstruction.com/index.php/topic,5789.msg73737.html#msg7373
 
 The following are remaining features left to do based on LOO-E's suggestions:
 
+* Make all frozen enemies blue (some get turned to purple when hit with the Ice Beam, this is particularly noticeable when there's enemies with two different palettes and they get frozen)
 * Play the Alternate Metroid Nest theme after the increase on the Metroid counter (in vanilla, the 2nd variant only plays the 1st time you trigger the cutscene)
-* Caverns 3 music theme is bugged (I think I fixed this already for Redux)
 * Area 6 has a music bug when the player runs away from Screw Attack Zeta Metroid
+* Make Samus' helmet tile match in colour with the rest of the body
 * I-frame floor bug
-* Out of bounds glitch that can be achieved in the Queen Metroid room by using Spider ball on the ceiling after the Queen spits out acid into Samus
 * If Samus defeats a frozen enemy while standing pressed up against it, as the enemy explodes, Samus is teleported ~16px up into the air (Idk why, but some hitbox shenanigans, I'm guessing)
 
 -------------------
