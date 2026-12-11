@@ -344,8 +344,8 @@ SECTION "ROM Bank $00A", ROMX[$4000], BANK[$A]
     db $2D, $42, $28, $23, $23, $23, $23, $23, $23, $23, $23, $23, $2D, $0B, $0B, $0B
 
 ; Screen $5400
-
-    db $07, $07, $3C, $07, $0C, $0D, $1C, $13, $13, $1D, $07, $07, $07, $07, $0C, $0D
+				   ; $1C, $13, $13 - Avoid being able to go back up in the water shafts with Respin before the Save point near the Queen
+    db $07, $07, $3C, $07, $0C, $0D, $1C, $0E, $0F, $1D, $07, $07, $07, $07, $0C, $0D
     db $0C, $0D, $07, $07, $0E, $0F, $1C, $13, $13, $1D, $3C, $07, $07, $07, $0E, $0F
     db $0E, $0F, $07, $07, $0A, $07, $1C, $13, $13, $1D, $07, $0C, $0D, $07, $07, $0A
     db $07, $3C, $0C, $0D, $07, $07, $1C, $13, $13, $1D, $07, $0E, $0F, $07, $07, $07
