@@ -63,6 +63,8 @@ https://forum.metroidconstruction.com/index.php/topic,5789.msg73737.html#msg7373
 * (DONE) Change the number "4" tile to be more discernible from number "9"
 * (DONE) Fix door clipping (Fix is in routine Bank 2: touchingMissileDoor at the end of the bank, and a call at line 7597)
 * (DONE) When killing an enemy, if the enemy is killed while blinking from about to unfreeze, the drop will retain the sprite attributes of the defeat enemy (ie, invisiblity, flipping etc). Easily fixable by xoring the enemy attribute when exploding (bank_002, line 681)
+* (DONE) Make Autrack laser non-freezable
+* (DONE) Make Wallfire projectiles non-freezable
 
 ## Colour Changes:
 
@@ -105,6 +107,19 @@ https://forum.metroidconstruction.com/index.php/topic,5789.msg73737.html#msg7373
 * Heavy Physics: Change Samus' falling speed to be quicker (?). A Heavy physics patch (similar to Super Metroid Redux) in other words so Samus doesn't feel so floaty.
 * Remove the Alarm that sounds when Samus' Health is low:
 	This is done  inside `bank_001.asm`, inside the "Handle low health beep" subroutine, `ld [sfxRequest_lowHealthBeep], a` queues the SFX to play, so modifying this to 3 nops does the job. (In the ROM, at 0x05960: EA E5 CF -> 00 00 00
+
+-------------------
+
+## TODO
+
+The following are remaining features left to do based on LOO-E's suggestions:
+
+* Play the Alternate Metroid Nest theme after the increase on the Metroid counter (in vanilla, the 2nd variant only plays the 1st time you trigger the cutscene)
+* Caverns 3 music theme is bugged (I think I fixed this already for Redux)
+* Area 6 has a music bug when the player runs away from Screw Attack Zeta Metroid
+* I-frame floor bug
+* Out of bounds glitch that can be achieved in the Queen Metroid room by using Spider ball on the ceiling after the Queen spits out acid into Samus
+* If Samus defeats a frozen enemy while standing pressed up against it, as the enemy explodes, Samus is teleported ~16px up into the air (Idk why, but some hitbox shenanigans, I'm guessing)
 
 -------------------
 

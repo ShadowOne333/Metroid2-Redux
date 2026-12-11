@@ -5838,7 +5838,7 @@ ret
 
 ; Enemy header for laser
 .laserHeader: ; 02:61D1
-    db $00, $00, $00, $00, $00, $00, $fe, $00
+    db $00, $00, $00, $00, $00, $00, $00, $00	; Changed $fe, $00 -> $00, $00 to make the laser non-freezable
     dw enAI_autrack
 ;}
 
@@ -6169,7 +6169,7 @@ ret
         ret
 
 .fireballHeader:
-    db $00, $00, $00, $00, $00, $00, $fe, $01
+    db $00, $00, $00, $00, $00, $00, $00, $01	; Changed $fe, $01 -> $00, $01 to make the fireball non-freezable
     dw enAI_wallfire
 ;}
 
